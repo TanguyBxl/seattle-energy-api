@@ -1,0 +1,23 @@
+service: "service:SeattleEnergyService"
+labels:
+  owner: "seattle-energy-project"
+  stage: "production"
+include:
+  - "service.py"
+exclude:
+  - "*.csv"
+  - "*.ipynb"
+  - "*.pdf"
+  - "train_and_save.py"
+  - ".venv"
+docker:
+  distro: debian
+  python_version: "3.14"
+python:
+  packages:
+    - "scikit-learn==1.10.0"
+    - "pandas==3.0.5"
+    - "numpy==2.5.3"
+    - "pydantic==2.14.4"
+models:
+  - "seattle_energy_gbr:latest"
